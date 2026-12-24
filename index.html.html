@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Krishi Saathi: Agriculture Information Portal</title>
+<meta name="claude:search" content="An agriculture information portal for Indian farmers and students. Browse crop guides by season, read farming tips, view sample weather and market prices, and find government schemes and helplines. It has an animated crop field that changes with the season.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav><strong>🌾 Krishi Saathi</strong><button id="lang" style="padding:0 14px" lang="mr">मराठी</button><a href="#crops">Crop guides</a><a href="#tips">Season tips</a><a href="#market">Weather and market</a><a href="#calendar">Calendar</a><a href="#pests">Pests</a><a href="#soil">Soil and water</a><a href="#schemes">Schemes</a><a href="#faq">FAQ</a><a href="#support">Support</a></nav>
+
+<header>
+<div class="sun"></div>
+<h1>Grow with the season.</h1>
+<p>Crop guides, farming tips, schemes and help for farmers and agriculture students. Pick a season and watch the field change.</p>
+<div class="row" id="seasons"></div>
+<canvas id="field" aria-hidden="true"></canvas>
+</header>
+
+<section id="crops">
+<h2>Crop guides</h2>
+<input id="q" type="search" placeholder="Search a crop" aria-label="Search a crop">
+<div class="grid" id="list"></div>
+<p class="note">General ranges. Confirm varieties and fertiliser doses with your local Krishi Vigyan Kendra (KVK).</p>
+</section>
+
+<section id="tips"><h2 id="th"></h2><ul class="tips" id="tl"></ul></section>
+
+<section id="market">
+<h2>Weather and market watch</h2>
+<p class="note">Sample figures for demonstration, not live data. Check <a href="https://mausam.imd.gov.in" target="_blank" rel="noopener">IMD weather</a> and <a href="https://agmarknet.gov.in" target="_blank" rel="noopener">Agmarknet prices</a> before deciding.</p>
+<div class="grid" id="wx"></div>
+<div class="scroll"><table><thead><tr><th>Crop</th><th>₹ per quintal (sample)</th><th style="width:45%">Comparison</th></tr></thead><tbody id="px"></tbody></table></div>
+</section>
+
+<section id="calendar">
+<h2>Crop calendar</h2>
+<div class="scroll"><table><thead><tr><th>Season</th><th>Sowing</th><th>Harvest</th><th>Examples</th></tr></thead><tbody>
+<tr><td>Kharif</td><td>June–July</td><td>September–October onwards</td><td>Rice, maize, soybean, cotton</td></tr>
+<tr><td>Rabi</td><td>October–December</td><td>February–April</td><td>Wheat, chickpea, mustard, barley</td></tr>
+<tr><td>Zaid</td><td>February–April</td><td>May–June</td><td>Melons, cucumber, green gram</td></tr>
+</tbody></table></div>
+<p class="note">Dates vary by region, variety and rainfall.</p>
+</section>
+
+<section id="pests">
+<h2>Pest and disease watch</h2>
+<div class="grid">
+<details><summary>Aphids</summary><div><p><strong>Crops:</strong> mustard, wheat<br><strong>Signs:</strong> clusters of tiny insects, sticky leaves.<br><strong>First step:</strong> scout often, protect ladybird beetles, use yellow sticky traps.</p></div></details>
+<details><summary>Pink bollworm</summary><div><p><strong>Crop:</strong> cotton<br><strong>Signs:</strong> rosette flowers, damaged bolls.<br><strong>First step:</strong> use pheromone traps and destroy crop residue.</p></div></details>
+<details><summary>Rice blast</summary><div><p><strong>Crop:</strong> rice<br><strong>Signs:</strong> spindle-shaped spots on leaves.<br><strong>First step:</strong> use resistant varieties and avoid excess nitrogen.</p></div></details>
+<details><summary>Yellow rust</summary><div><p><strong>Crop:</strong> wheat<br><strong>Signs:</strong> yellow powdery stripes on leaves.<br><strong>First step:</strong> grow resistant varieties and report early patches to your KVK.</p></div></details>
+</div>
+<p class="note">Before using any pesticide, get local expert advice and follow the label.</p>
+</section>
+
+<section id="soil">
+<h2>Soil and water care</h2>
+<div class="grid">
+<details><summary>Soil testing</summary><div><p>Sample from several spots in the field, mix them, and send the sample to a soil testing lab before sowing.</p></div></details>
+<details><summary>Composting</summary><div><p>Layer crop residue, dung and green waste. Keep it moist and turn it for even decomposition.</p></div></details>
+<details><summary>Crop rotation</summary><div><p>Follow a cereal with a pulse to help soil nitrogen and break pest cycles.</p></div></details>
+<details><summary>Drip irrigation</summary><div><p>Delivers water near the roots, cutting losses. It suits vegetables, fruit and cotton.</p></div></details>
+<details><summary>Rainwater harvesting</summary><div><p>Farm ponds store monsoon runoff for dry spells.</p></div></details>
+<details><summary>Residue management</summary><div><p>Mulch or incorporate stubble instead of burning it.</p></div></details>
+</div>
+</section>
+
+<section id="schemes">
+<h2>Government schemes</h2>
+<div class="row" id="filters"></div>
+<div class="grid" id="sl"></div>
+<p class="note">Summary as of December 2026. Rules and deadlines change, so verify on the official site.</p>
+</section>
+
+<section id="support">
+<h2>Farmer support</h2>
+<div class="grid">
+<details open><summary>Kisan Call Centre</summary><div><p>Free farming advice in local languages.</p><p><a href="tel:18001801551">1800-180-1551</a></p></div></details>
+<details open><summary>Krishi Vigyan Kendra</summary><div><p>Your district KVK offers soil advice, training and demonstrations.</p><p><a href="https://kvk.icar.gov.in" target="_blank" rel="noopener">Find a KVK</a></p></div></details>
+<details open><summary>Find more schemes</summary><div><p>Check what you may be eligible for.</p><p><a href="https://www.myscheme.gov.in" target="_blank" rel="noopener">Open myScheme</a></p></div></details>
+</div>
+</section>
+<section id="faq">
+<h2>Common questions</h2>
+<div class="grid">
+<details><summary>Which crop should I grow?</summary><div><p>Match it to your season, soil, water supply and local market. Your KVK can help.</p></div></details>
+<details><summary>How do I apply for schemes?</summary><div><p>Use the official scheme site or a Common Service Centre. Keep identity, bank and land records ready.</p></div></details>
+<details><summary>My crop is damaged. What now?</summary><div><p>If insured under PMFBY, report localised loss within 72 hours to the insurer, bank or agriculture office.</p></div></details>
+</div>
+</section>
+<footer>Krishi Saathi Portal.</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
